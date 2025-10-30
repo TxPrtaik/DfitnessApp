@@ -1,0 +1,110 @@
+<%-include('header.ejs')%>
+
+<style>
+  /* ✅ Card Styling */
+  .card {
+    background: #111;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+  }
+
+  /* ✅ Modern Table Look */
+  .table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+  }
+
+  thead th {
+    background: #222 !important;
+    color: #00d4ff !important;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: .5px;
+    border: none;
+  }
+
+  tbody tr {
+    background: #1a1a1a;
+    border-radius: 8px;
+    transition: .3s ease;
+  }
+
+  tbody tr:hover {
+    background: #292929 !important;
+    transform: scale(1.01);
+    box-shadow: 0 0 12px rgba(0,212,255,0.4);
+  }
+
+  td, th {
+    padding: 14px !important;
+    white-space: nowrap; /* ✅ Prevent column shrink */
+  }
+
+  /* ✅ Scrollbar Styling */
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  .table-responsive::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .table-responsive::-webkit-scrollbar-thumb {
+    background: #00d4ff;
+    border-radius: 5px;
+  }
+
+  .table-responsive::-webkit-scrollbar-track {
+    background: #111;
+  }
+
+  /* ✅ Mobile Support */
+  @media (max-width: 576px) {
+    h2 {
+      font-size: 18px;
+      text-align: center;
+    }
+  }
+</style>
+
+<!-- Dashboard Tab -->
+<div id="dashboard">
+  <h2 class="mb-4 text-light">Membership Details</h2>
+
+  <div class="card p-3">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Membership Plan</th>
+            <th>Fees</th>
+            <th>Paid Fees</th>
+            <th>Remaining Fees</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Payment Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-transform: capitalize;" class="<%-(user.membership_status=='due')?'text-danger':'text-success'%>">
+              
+              
+              <%-user.membership_status%></td>
+            <td><%-user.plan%></td>
+            <td>₹ <%-user.plan_fees%></td>
+            <td>₹ <%-user.paid_fees%></td>
+            <td>₹ <%-user.plan_fees-user.paid_fees%></td>
+            <td><%-new Date(user.start_date).toString().slice(4,16)%></td>
+            <td><%-new Date(user.end_date).toString().slice(4,16)%></td>
+            <td><%-user.payment_status%></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%-include('footer.ejs')%>

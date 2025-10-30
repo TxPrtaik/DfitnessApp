@@ -1,0 +1,25 @@
+</div>
+
+  <script>
+    // Tab switching
+    function showTab() {
+      let tabs=document.getElementsByClassName("tabs")
+      for(let t of tabs){
+        t.classList.remove("active")
+      }
+      if(location.href.includes("payment-history")){
+        document.getElementById("his").classList.add("active")
+      }
+      else{
+        document.getElementById("dash").classList.add("active")
+      }
+    }
+
+    
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('active');
+    }
+    showTab()
+  </script>
+</body>
+</html>
